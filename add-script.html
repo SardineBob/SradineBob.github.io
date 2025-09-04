@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPA錄製與播放系統 - 新增劇本</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <button class="btn btn-secondary" onclick="navigateToHome()">
+                    <i class="fas fa-arrow-left"></i> 返回首頁
+                </button>
+                <h1><i class="fas fa-plus-circle"></i> 新增劇本</h1>
+                <div class="header-actions">
+                    <button class="btn btn-outline" onclick="showHelp()">
+                        <i class="fas fa-question-circle"></i> 說明
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="add-script-main">
+            <div class="script-setup">
+                <div class="script-info-card">
+                    <h3><i class="fas fa-info-circle"></i> 劇本基本資訊</h3>
+                    <div class="form-group">
+                        <label for="scriptName">劇本名稱：</label>
+                        <input type="text" id="scriptName" placeholder="請輸入劇本名稱" value="新劇本">
+                    </div>
+                    <div class="form-group">
+                        <label for="scriptDescription">劇本描述：</label>
+                        <textarea id="scriptDescription" placeholder="請描述此劇本的用途和功能"></textarea>
+                    </div>
+                </div>
+
+                <div class="recording-controls">
+                    <h3><i class="fas fa-video"></i> 錄製控制</h3>
+                    <div class="control-buttons">
+                        <button class="btn btn-success" id="startRecordingBtn" onclick="startRecording()">
+                            <i class="fas fa-record-vinyl"></i> 開始錄製
+                        </button>
+                        <button class="btn btn-warning" id="pauseRecordingBtn" onclick="pauseRecording()" disabled>
+                            <i class="fas fa-pause"></i> 暫停錄製
+                        </button>
+                        <button class="btn btn-danger" id="stopRecordingBtn" onclick="stopRecording()" disabled>
+                            <i class="fas fa-stop"></i> 停止錄製
+                        </button>
+                        <button class="btn btn-info" onclick="clearSteps()">
+                            <i class="fas fa-trash-alt"></i> 清除步驟
+                        </button>
+                    </div>
+                    <div class="recording-status">
+                        <span id="recordingStatus" class="status-indicator">準備就緒</span>
+                        <span id="stepCount" class="step-counter">已錄製 0 個步驟</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recording-workspace">
+                <div class="browser-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-globe"></i> 操作瀏覽器</h3>
+                        <div class="browser-controls">
+                            <button class="btn btn-sm btn-outline" onclick="refreshBrowser()">
+                                <i class="fas fa-refresh"></i> 重新整理
+                            </button>
+                            <button class="btn btn-sm btn-outline" onclick="goBack()">
+                                <i class="fas fa-arrow-left"></i> 上一頁
+                            </button>
+                            <button class="btn btn-sm btn-outline" onclick="goForward()">
+                                <i class="fas fa-arrow-right"></i> 下一頁
+                            </button>
+                        </div>
+                    </div>
+                    <div class="browser-container">
+                        <div class="browser-frame">
+                            <div class="browser-address-bar">
+                                <input type="text" id="urlInput" placeholder="請輸入網址或搜尋內容" value="https://www.google.com">
+                                <button class="btn btn-sm btn-primary" onclick="navigateToUrl()">
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                            <div class="browser-content" id="browserContent">
+                                <div class="browser-placeholder">
+                                    <i class="fas fa-globe-americas"></i>
+                                    <h4>瀏覽器元件</h4>
+                                    <p>此處將嵌入實際的瀏覽器元件</p>
+                                    <p>用於錄製網頁操作流程</p>
+                                    <div class="demo-content">
+                                        <h5>示範內容</h5>
+                                        <button class="demo-btn" onclick="simulateClick()">點擊按鈕</button>
+                                        <input type="text" class="demo-input" placeholder="輸入文字" onclick="simulateInput()">
+                                        <select class="demo-select" onclick="simulateSelect()">
+                                            <option>選擇選項</option>
+                                            <option>選項1</option>
+                                            <option>選項2</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="steps-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-list-ol"></i> 錄製步驟</h3>
+                        <div class="steps-controls">
+                            <button class="btn btn-sm btn-outline" onclick="exportSteps()">
+                                <i class="fas fa-download"></i> 匯出
+                            </button>
+                            <button class="btn btn-sm btn-outline" onclick="importSteps()">
+                                <i class="fas fa-upload"></i> 匯入
+                            </button>
+                        </div>
+                    </div>
+                    <div class="steps-container">
+                        <div class="steps-list" id="stepsList">
+                            <div class="empty-steps">
+                                <i class="fas fa-mouse-pointer"></i>
+                                <h4>尚未開始錄製</h4>
+                                <p>點擊「開始錄製」按鈕開始錄製操作步驟</p>
+                                <p>您的每個操作都會被記錄在這裡</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="script-actions">
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" onclick="navigateToHome()">
+                        <i class="fas fa-times"></i> 取消
+                    </button>
+                    <button class="btn btn-outline" onclick="previewScript()">
+                        <i class="fas fa-eye"></i> 預覽劇本
+                    </button>
+                    <button class="btn btn-primary" onclick="saveScript()">
+                        <i class="fas fa-save"></i> 儲存劇本
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 預覽劇本對話框 -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3><i class="fas fa-eye"></i> 劇本預覽</h3>
+                <span class="close" onclick="closePreviewModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="preview-content">
+                    <div class="preview-info">
+                        <h4>劇本資訊</h4>
+                        <p><strong>名稱：</strong><span id="previewName"></span></p>
+                        <p><strong>描述：</strong><span id="previewDescription"></span></p>
+                        <p><strong>步驟數量：</strong><span id="previewStepCount"></span></p>
+                    </div>
+                    <div class="preview-steps">
+                        <h4>操作步驟</h4>
+                        <div id="previewStepsList"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closePreviewModal()">關閉</button>
+                <button class="btn btn-primary" onclick="saveScript()">儲存劇本</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
